@@ -11,7 +11,7 @@ DB 테이블 구조와 관련 SQL문에 대해 명시한다.
 | created_at | datetime | DEFAULT CURRENT_TIMESTAMP |
 
 ```sql
-CREATE TABLE `userlist` (
+CREATE TABLE `user` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(30) NOT NULL,
   `email` varchar(50) NOT NULL,
