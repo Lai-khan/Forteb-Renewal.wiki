@@ -4,19 +4,21 @@ DB 테이블 구조와 관련 SQL문에 대해 명시한다.
 ## user
 | column | type | requirement | comments |
 |:----:|----|----|----|
-| id | int(11) | NOT NULL, PK | 유저 ID. 고유 식별자 |
-| name | varchar(30) | NOT NULL | 유저 이름 (별명) |
-| email | varchar(50) | NOT NULL | 이메일 |
-| oauth | enum | 'NAVER', 'GOGGLE' | oauth 방식 |
-| created_at | datetime | DEFAULT CURRENT_TIMESTAMP | 생성 날짜 |
+| id | varchar(20) | NOT NULL, PK | 유저 ID |
+| email | varchar(45) | NOT NULL | 이메일 |
+| password | varchar(100) | NOT NULL | 비밀번호(암호화) |
+| salt | varchar(100) | NOT NULL | salt값 |
+| created_at | datetime | NOT NULL DEFAULT CURRENT_TIMESTAMP | 생성날짜 |
+| updated_at | datetime | NULL | 수정날짜 |
 
 ```sql
 CREATE TABLE `forteb`.`user` (
-  `id` INT(11) NOT NULL COMMENT '유저 ID. 고유 식별자',
-  `name` VARCHAR(45) NOT NULL COMMENT '유저 이름 (별명)',
-  `email` VARCHAR(50) NOT NULL COMMENT '이메일',
-  `oauth` ENUM('NAVER', 'GOOGLE') NULL COMMENT 'oauth 방식',
-  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '생성 날짜',
+  `id` VARCHAR(20) NOT NULL COMMENT '유저 아이디',
+  `email` VARCHAR(45) NOT NULL COMMENT '이메일',
+  `password` VARCHAR(100) NOT NULL COMMENT '비밀번호(암호화)',
+  `salt` VARCHAR(100) NOT NULL COMMENT 'salt값',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '생성날짜',
+  `updated_at` DATETIME NULL COMMENT '수정날짜',
   PRIMARY KEY (`id`))
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8
