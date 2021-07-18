@@ -38,26 +38,38 @@ Response
 URL : `POST /auth/login`
 
 Request
+```
+{
+  "id": "something",
+  "password": "123456"
+}
+```
 
 Response
+```
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9....(생략)"
+}
+```
 
-## 6. 로그아웃
-
-URL : `POST /auth/logout`
-
-Request
-
-Response
-
-## 7. 회원가입
+## 6. 회원가입
 
 URL : `POST /auth/signup`
 
 Request
+```
+{
+  "id": "something",
+  "password": "123456"
+}
+```
 
 Response
+```
+201 Created
+```
 
-## 8. 내 정보
+## 7. 내 정보
 
 URL : `GET /myinfo`
 
